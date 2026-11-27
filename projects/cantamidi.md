@@ -4,9 +4,13 @@ CantaMIDI is a native macOS app for getting a vocal sketch into a DAW without re
 
 V1 and V2 are separate applications. V2 adds explicit key and decimal-BPM controls before or after analysis, reversible timing projection, preservation of manual pitch edits across key changes, and a revised note parser. The original V1 remains available locally.
 
-## Engineering
+## Engineering work
 
-Swift provides the desktop interface, audio I/O, note editing and MIDI export. Vocal pitch inference runs locally through RMVPE, a third-party model, with fallback analysis paths. The app separates transcription from the editor so that changing a musical setting does not require recording again.
+My work covers the native Swift application, capture/import path, integration of local RMVPE inference, musical editing and MIDI interchange. Transcription runs away from the interface thread, and completed background jobs are checked before updating the active take. Native analysis paths provide alternatives to the model-backed engine.
+
+V2 treats detected notes, manual corrections and musical projection as distinct concerns. Key and timing changes can be reversed without progressively altering the original transcription; hand-edited notes retain their corrections. Cached rhythmic analysis supports changes to BPM and grid without repeating onset detection.
+
+The MIDI writer carries tempo and key metadata into the exported file and handles note-event ordering at shared timestamps. The export preserves those musical choices for the receiving DAW.
 
 ## Verified on 27 November 2026
 

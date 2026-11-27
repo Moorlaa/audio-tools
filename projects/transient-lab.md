@@ -2,7 +2,13 @@
 
 Transient Lab contains two separate C++/JUCE processors. MB provides one-to-four-band transient and sustain control. Spectral offers a different route to transient shaping through spectral analysis. Both have local AU, VST3 and standalone builds.
 
-The engineering focus is keeping neutral behavior, stereo linking and timing measurable while exposing useful shaping controls. The two processors offer complementary approaches to controlling the attack and sustain of recorded material.
+The two processors offer complementary approaches to controlling the attack and sustain of recorded material. My work covers the DSP engines, crossover and timing integration, plug-in parameters and product interfaces.
+
+## Engineering work
+
+MB combines multiband shaping with per-band sustain compression. Its parallel paths are aligned, stereo gain decisions are linked, and neutral reconstruction is defined against the filter bank's correct reference. Moving a crossover is part of the processing contract, so automation is tested alongside static responses.
+
+Spectral has a separate analysis and reconstruction path with latency reported to the host and aligned across dry, wet and difference monitoring. Both products support mono/stereo layouts, parameter automation and saved plug-in state. The engineering checks target reconstruction, timing and stereo behavior together.
 
 ## Verification
 
