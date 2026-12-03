@@ -1,8 +1,8 @@
 # Audio tools
 
-Personal audio software by Matteo Orlandin: native editors, real time plugins and the numerical tests behind them.
+Native audio editors and real time plugins by Matteo Orlandin, supported by numerical DSP tests and compiled host checks.
 
-I build these tools around recording and production problems I encounter in my own work. My work spans the processing engines, native interfaces, local inference integration, musical editing and plugin lifecycle.
+I build these tools around recording and production problems I encounter in my own work. My work spans processing engines, native interfaces, local inference integration, musical editing and the plugin lifecycle.
 
 The difficult part is making those pieces agree: audio paths must remain aligned as processing changes; background inference must respect manual edits; saved sessions must recall correctly; and the interface must report what the processor is actually doing. The case studies below describe how I handled those constraints and what I checked.
 
